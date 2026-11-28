@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="it" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Quando si parla di privacy nel mondo digitale, spesso si pensa alla privacy nelle comunicazioni, piuttosto che privacy dei contenuti, tuttavia la privacy digitale e' molto piu' complessa e messaggi e contenuti sono una piccolissima parte del profilo digitale dell'utente." />
+  <meta name="keywords"
+    content="metadati, impronta digitale, privacy digitale, protezione dati, sicurezza informatica, raccolta dati, profilazione utente, ecosistema Meta, WhatsApp, Instagram, Facebook, grafico sociale, crittografia, sviluppo siti web, design web professionale, consulenza digitale" />
+  <meta name="theme-color" content="#2fa08c" />
+  <meta property="og:title" content="I metadati" />
+  <meta property="og:description"
+    content="Metadati e impronta digitale: cosa sono i dati sui dati e come l'ecosistema Meta li incrocia per costruire profili unificati." />
+  <meta property="og:image"
+    content="https://www.gabricodes.com/latest-news/what-is-metadata/assets/images/linkimg.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
+
+  <title>I Metadati — gabrielB</title>
+
+  <script src="../../assets/js/color-modes.js"></script>
+  <link href="../../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../../assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Attiva la navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Chi sono</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#sitiweb">Siti web</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Articoli</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./what-is-metadata</code>
+      <h1>Metadati e impronta digitale</h1>
+      <p class="hero-sub">
+        I dati sui dati: come vengono raccolti e incrociati
+      </p>
+
+      <p class="trust-line">Privacy · Metadati · Profilazione</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Articolo -->
+    <section id="article" class="section">
+      <div class="container">
+
+        <div class="text-block mb-4">
+          <p>
+            Quando si parla di privacy nel mondo digitale, spesso si pensa alla "privacy nelle comunicazioni", piuttosto
+            che "privacy dei contenuti", tuttavia la privacy digitale e' molto piu' complessa e messaggi e contenuti
+            sono
+            una piccolissima parte del "profilo digitale" dell'utente. Spesso si sente parlare di
+            <strong><i>metadati</i></strong>, tuttavia non si sa bene di cosa si stia parlando.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Cosa sono i Metadati: I Dati sui Dati</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Immagina di ricevere una <strong>lettera cartacea</strong>. Il contenuto di ciò che è scritto dentro ("Ciao,
+            come stai?") è il dato principale. I metadati sono tutto il resto che sta intorno alla lettera, stampato
+            sulla
+            busta o registrato nel registro postale:
+          </p>
+          <ul>
+            <li><strong><i>Chi l'ha spedita</i></strong>: Il mittente della comunicazione</li>
+            <li><strong><i>A chi è diretta</i></strong>: Il destinatario della comunicazione</li>
+            <li><strong><i>Quando è stata spedita</i></strong>: Data e ora esatte dell'invio</li>
+            <li><strong><i>Da dove e dove arriva</i></strong>: Gli indirizzi di partenza e destinazione</li>
+            <li><strong><i>Quanto pesa la busta</i></strong>: La dimensione del messaggio o file</li>
+            <li><strong><i>Che tipo di posta è</i></strong>: Raccomandata, ordinaria, prioritaria</li>
+          </ul>
+          <p>
+            I metadati possono quindi essere definiti come i <strong>"dati sui dati"</strong>. Non ti dicono
+            <em>cosa</em>
+            stai facendo o dicendo, ma ti dicono <strong>chi, quando, dove e come</strong> lo stai facendo. Anche il
+            contenuto della tua lettera non viene direttamente letto, i metadati permettono a chi li raccoglie di
+            ricostruire la tua vita con incredibile precisione.<br>
+            Risulta evidente come i metadati siano importantissimi e abbiano un valore superiore al contenuto stesso
+            della lettera. Leggere il contenuto della precedente lettera "Ciao, come stai?" non fornisce grosse
+            informazioni sugli utenti che comunicano tra loro, mente sapere chi comunica con chi, in che momento, da
+            dove
+            viene spedita e dove viene ricevuta sono elementi che hanno un valore nettamente superiore rispetto il
+            contenuto stesso, che puo' essere <strong><i>inferito dai metadati stessi.</i></strong>
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Un Caso Pratico: Meta</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Per fare un esempio pratico utilizziamo l'ecosistema Meta, immaginando una conversazione su WhatsApp, una
+            tra
+            le applicazioni di messaggistica piu' utilizzate in tutto il mondo, tra <strong>Marco</strong> e
+            <strong>Giulia</strong>. Anche se il contenuto dei messaggi è <a
+              href="../end-to-end-encryption/index.html"><strong><i>cifrato</i></strong></a>, entrambi lasciano tracce
+            di
+            metadati che vengono raccolte e conservate. Ecco cosa succede passo dopo passo:
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Fase 1: L'Invio del Messaggio</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Alle 14:30, Marco scrive a Giulia: "Ciao, stasera cena insieme?". Ecco i metadati generati:
+          </p>
+          <ul>
+            <li><strong><i>Dati di Marco (Mittente)</i></strong>:
+              <ul>
+                <li>Indirizzo IP di Marco (es. 87.12.45.123 - Milano)</li>
+                <li>ID dispositivo unico di Marco (iPhone 15, iOS 17.2)</li>
+                <li>Timestamp esatto dell'invio (14:30:15)</li>
+                <li>Numero di telefono di Marco (+39 333 XXXXXXX)</li>
+                <li>Stato della batteria al momento dell'invio (78%)</li>
+              </ul>
+            </li>
+            <li><strong><i>Dati di Giulia (Destinatario)</i></strong>:
+              <ul>
+                <li>Numero di telefono di Giulia (+39 345 XXXXXXX)</li>
+                <li>Relazione tra i due (entrambi salvati nelle rispettive rubriche)</li>
+                <li>Frequenza di comunicazione precedente (hanno scritto 12 volte questa settimana)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>Fase 2: La Ricezione e Lettura</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Alle 14:35, Giulia legge il messaggio e risponde: "Sì, alle 20:00 da Mario!". Nuovi metadati vengono
+            generati:
+          </p>
+          <ul>
+            <li><strong><i>Dati di Giulia (Mittente)</i></strong>:
+              <ul>
+                <li>Indirizzo IP di Giulia (es. 85.29.173.42 - Milano)</li>
+                <li>ID dispositivo unico di Giulia (Samsung Galaxy S23, Android 14)</li>
+                <li>Timestamp esatto della risposta (14:35:42)</li>
+                <li>Durata della lettura (ha aperto il messaggio per 3 secondi)</li>
+                <li>Stato della batteria al momento della risposta (45%)</li>
+              </ul>
+            </li>
+            <li><strong><i>Dati di Marco (Destinatario)</i></strong>:
+              <ul>
+                <li>Timestamp di ricezione del messaggio (14:35:43)</li>
+                <li>Stato "letto" (due spunte blu attivate)</li>
+                <li>Tempo di risposta di Marco (ha risposto dopo 2 minuti)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>Fase 3: i dati vengono incrociati</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Questi metadati non restano isolati. Vengono incrociati con altre fonti per creare un profilo completo:
+          </p>
+          <ul>
+            <li><strong><i>Profilo di Marco</i></strong>:
+              <ul>
+                <li>Abitudini: scrive spesso alle 14:30 (pausa pranzo)</li>
+                <li>Relazioni: Giulia è tra i contatti più frequenti</li>
+                <li>Posizioni: Milano (IP) + Milano (luogo di incontro dedotto)</li>
+                <li>Interessi: se Giulia ha condiviso un link di ristorante, Meta sa che Marco è interessato alla
+                  ristorazione</li>
+              </ul>
+            </li>
+            <li><strong><i>Profilo di Giulia</i></strong>:
+              <ul>
+                <li>Abitudini: risponde entro 5 minuti (utente attivo)</li>
+                <li>Relazioni: Marco è tra i contatti più frequenti</li>
+                <li>Posizioni: Milano (IP) + Milano (luogo di incontro dedotto)</li>
+                <li>Interessi: se Marco ha condiviso un link di viaggio, Meta sa che Giulia è interessata ai viaggi</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>Tabella: Confronto Dati Raccolti</code></h2>
+        <div class="table-responsive text-block mb-4">
+          <table class="table table-striped mt-2">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Marco (Mittente)</th>
+                <th>Giulia (Destinatario)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Identità</td>
+                <td>Numero, ID dispositivo, IP</td>
+                <td>Numero, ID dispositivo, IP</td>
+              </tr>
+              <tr>
+                <td>Tempo</td>
+                <td>Timestamp invio (14:30:15)</td>
+                <td>Timestamp ricezione (14:35:43)</td>
+              </tr>
+              <tr>
+                <td>Posizione</td>
+                <td>Milano (dal suo IP)</td>
+                <td>Milano (dal suo IP)</td>
+              </tr>
+              <tr>
+                <td>Dispositivo</td>
+                <td>iPhone 15, iOS 17.2, batteria 78%</td>
+                <td>Samsung S23, Android 14, batteria 45%</td>
+              </tr>
+              <tr>
+                <td>Relazione</td>
+                <td>Salva Giulia nei contatti</td>
+                <td>Salva Marco nei contatti</td>
+              </tr>
+              <tr>
+                <td>Comportamento</td>
+                <td>Scrive alle 14:30 (pausa pranzo)</td>
+                <td>Risponde entro 5 minuti (utente attivo)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="text-block mb-4">
+          <p>
+            In una conversazione apparentemente privata, <strong>entrambi gli utenti</strong> lasciano una traccia
+            digitale completa. Anche se il contenuto è <a
+              href="../end-to-end-encryption/index.html"><strong><i>cifrato</i></strong></a>, i metadati rivelano quasi
+            tutto: chi sono, dove si trovano, cosa fanno e con chi parlano.<br>
+            Incrociando i metadati di tutte le loro conversazioni, delle conoscenze in comune, della frequenza con cui
+            comunicano Meta costruisce un profilo completo degli utenti e della loro cerchia di conoscenze, parenti e
+            amici, ovvero un vero e proprio <strong><i>"grafico sociale"</i></strong>.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>L'ecosistema Meta: l'incrocio dei dati</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            L'ecosistema Meta non e' limitato a WhatsApp: le principali applicazioni che ne fanno parte sono Instagram,
+            Facebook, Messenger e threads. Tali applicazioni raccolgono metadati in modo piu' o meno estensivo con le
+            stesse modalita' di WhatsApp.<br>
+            Qui di seguito una tabella esemplificativa che mostra quali dati vengono raccolti da tali applicazioni.
+          </p>
+        </div>
+
+        <div class="table-responsive text-block mb-4">
+          <table class="table table-striped mt-2">
+            <thead>
+              <tr>
+                <th>Dato Raccolto</th>
+                <th>WhatsApp</th>
+                <th>Instagram</th>
+                <th>Facebook</th>
+                <th>Messenger</th>
+                <th>Threads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Contatti</td>
+                <td>Rubrica completa</td>
+                <td>Contatti, follower, chi segui</td>
+                <td>Amici, contatti, gruppi, pagine</td>
+                <td>Contatti, conversazioni, gruppi</td>
+                <td>Seguiti, follower, interazioni</td>
+              </tr>
+              <tr>
+                <td>Posizione</td>
+                <td>Quando condividi (opzionale)</td>
+                <td>GPS continuo, tag luoghi, storie</td>
+                <td>Check-in, eventi, geolocalizzazione</td>
+                <td>Posizione messaggi, chiamate</td>
+                <td>Post geolocalizzati, attività</td>
+              </tr>
+              <tr>
+                <td>Dispositivo</td>
+                <td>Modello, OS, IP, ID dispositivo</td>
+                <td>Modello, OS, IP, sensori, batteria</td>
+                <td>Modello, OS, IP, browser, estensioni</td>
+                <td>Modello, OS, IP, ID dispositivo</td>
+                <td>Modello, OS, IP, ID dispositivo</td>
+              </tr>
+              <tr>
+                <td>Interazioni</td>
+                <td>Frequenza messaggi, chiamate, stato online</td>
+                <td>Like, commenti, tempo visualizzazione, scroll</td>
+                <td>Like, commenti, condivisioni, tempo su feed</td>
+                <td>Frequenza chat, durata chiamate, reazioni</td>
+                <td>Like, repost, risposte, tempo su post</td>
+              </tr>
+              <tr>
+                <td>Non-Iscritti</td>
+                <td>Tracciati via contatti degli amici</td>
+                <td>Tracciati via condivisione rubrica contatti</td>
+                <td>Tracciati via condivisione rubrica contatti</td>
+                <td>Tracciati via contatti degli amici</td>
+                <td>Tracciati via interconnessione Instagram / condivisione contatti</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="text-block mb-4">
+          <p>
+            Tutte queste applicazioni (se installate ad esempio sul nostro smartphone) continuano ad inviare dati ai
+            server di Meta, che li raccoglie ed elabora in tempo reale, trasformando il dispositivo che "ospita" queste
+            applicazioni in un mezzo di tracciamento e profilazione.<br>
+            Come risulta chiaro Meta ha creato un potentissimo strumento di raccolta di metadati esteso capillarmente in
+            tutto il suo ecosistema; una volta che i dati vengono inviati ai server di Meta, questi li rielaborano
+            incrociandoli con i dati delle altre applicazioni dell'ecosistema in modo estensivo.<br>
+            Il vero potere del modello Meta non risiede nelle singole applicazioni, ma nella capacità di collegare i
+            metadati tra tutte le piattaforme creando un "profilo unificato" per ogni utente, che consente di
+            ricostruire
+            non solo interessi e preferenze, ma anche caratteristiche demografiche, stato emotivo, opinioni personali,
+            relazioni sociali e abitudini di movimento.<br>
+            Il valore economico di questi profili e' inestimabile e risiede nella loro capacità di predire
+            comportamenti,
+            consumo di contenuti e influenzare decisioni di acquisto: questo sistema capillare permette a Meta di
+            generare
+            ricavi enormi, trasformando il comportamento dell'utente in valore economico per l'azienda e per i suoi
+            partner commerciali.<br>
+            Il fine di questo articolo e' quello di rendere evidente l'importanza dei metadati per le grandi aziende,
+            sia
+            in termini di valore economico, sia in quanto potentissimo mezzo di raccolta di informazioni. E' stato preso
+            in considerazione come esempio pratico l'ecosistema Meta, i cui prodotti sono noti a tutti e con i quali i
+            lettori si possono facilmente relazionare.
+          </p>
+
+          <div class="d-flex justify-content-center mt-4">
+            <a href="../index.html" class="btn btn-ghost">Pagina Precedente</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="cont">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </div>
+      <div class="quick-contact justify-content-center">
+        <a class="contact-icon" href="https://github.com/Gabriele-1" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.67C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a class="contact-icon"
+          href="https://signal.me/#eu/umScF4R81DI46P7nRkqULTys4mCJ_ocwgmfcbQ2iwj3V-EkYwYFPoIeGlSM0sj4B" target="_blank"
+          rel="noopener" aria-label="Signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 5.94 2 10.8c0 2.63 1.32 4.99 3.4 6.62-.14.9-.52 2.32-1.4 3.58 0 0 2.16-.36 4.06-1.62.19-.13.44-.16.66-.09 1.02.31 2.12.48 3.28.48 5.52 0 10-3.96 10-8.97S17.52 2 12 2zm-4.5 10.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+          </svg>
+        </a>
+        <a class="contact-icon" href="mailto:gabriel.sincere388@passmail.net" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.76-8-4.76V6.5l8 4.75 8-4.75v1.74z" />
+          </svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
+        <div class="footer-links">
+          <a href="../../index.html">Chi sono</a> · <a href="../../index.html#sitiweb">Realizzazione siti web</a> ·
+          <a href="../../index.html#fullstack">Coding skills</a> · <a href="../../index.html#cyber">Cybersecurity</a> ·
+          <a href="../index.html">Latest news</a> ·
+          <a href="../../privacy/index.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 200) {
+          scrollBtn.style.display = "block";
+        } else {
+          scrollBtn.style.display = "none";
+        }
+      });
+
+      scrollBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

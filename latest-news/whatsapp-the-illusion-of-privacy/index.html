@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="it" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="La crittografia end-to-end di WhatsApp protegge solo il transito del messaggio. Backup su cloud non cifrati e raccolta massiccia di metadati rendono la conversazione leggibile o inferibile: ecco cosa è documentato e cosa no." />
+  <meta name="keywords"
+    content="sicurezza informatica, protezione dati, privacy digitale, crittografia, crittografia end-to-end, whatsapp, backup cloud, metadati, raccolta dati, sorveglianza, GDPR, protezione dalle minacce, difesa contro hacker, sicurezza online, consulenza cybersecurity, audit di sicurezza, vulnerabilità sistema, gestione delle minacce, sviluppo siti web, design web professionale, consulenza digitale" />
+  <meta name="theme-color" content="#2fa08c" />
+  <meta property="og:title" content="WhatsApp e i Backup: Cosa Protegge Davvero la Crittografia End-to-End" />
+  <meta property="og:description"
+    content="Backup su cloud non cifrati e raccolta massiccia di metadati rendono la conversazione leggibile o inferibile: analisi documentata di cosa la E2EE di WhatsApp protegge e cosa no." />
+  <meta property="og:image"
+    content="https://www.gabricodes.com/latest-news/whatsapp-backup-e2ee/assets/images/linkimg.png" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
+
+  <title>WhatsApp e i Backup: Cosa Protegge Davvero la Crittografia End-to-End — gabrielB</title>
+
+  <script src="../../assets/js/color-modes.js"></script>
+  <link href="../../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../../assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Attiva la navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Chi sono</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#sitiweb">Siti web</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../index.html#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html">Articoli</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./whatsapp-backup-e2ee</code>
+      <h1>WhatsApp e i Backup</h1>
+      <p class="hero-sub">
+        Cosa protegge davvero la crittografia end-to-end
+      </p>
+
+      <p class="trust-line">Privacy · Crittografia · Metadati</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Articolo -->
+    <section id="article" class="section">
+      <div class="container">
+
+        <h2 class="section-title"><code>WhatsApp: cosa protegge davvero la crittografia end-to-end</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Quando si parla di WhatsApp si tende a dare per scontata una equivalenza: crittografia end-to-end uguale
+            conversazione privata. La realtà è tuttavia più complessa: la crittografia end-to-end (E2EE) garantisce una
+            proprietà precisa e limitata — il messaggio non può essere decifrato mentre viaggia tra due
+            dispositivi.<br>
+            Ma cosa accade al messaggio dopo che è arrivato?<br>
+            E quante altre copie di quella stessa conversazione esistono altrove?<br>
+            Quanto si può dedurre dal solo fatto che quella conversazione sia avvenuta?
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Cosa Garantisce (e Cosa Non Garantisce) la E2EE</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Dal punto di vista matematico la E2EE è solida: il protocollo sottostante (Signal Protocol) è stato oggetto
+            di analisi formali indipendenti e non risulta mai stato pubblicamente violato; non esiste alcuna
+            dimostrazione di una decifratura forzata delle chat in transito. Questo va detto con chiarezza, perché il
+            problema non è la crittografia: il problema è ciò che avviene dopo. Una catena è tanto forte quanto è
+            forte il suo anello più debole.
+          </p>
+          <ul>
+            <li><strong><i>Protegge il transito</i></strong>: il contenuto del messaggio è cifrato dal mittente al
+              destinatario, con chiavi che cambiano per ogni messaggio. Il codice del client, però, non è open source:
+              ciò impedisce una verifica indipendente e continuativa di ciò che l'applicazione fa realmente sul
+              dispositivo, anche se il protocollo in sé è stato analizzato da ricercatori esterni. Meta afferma di non
+              poter leggere i messaggi degli utenti.</li>
+            <li><strong><i>Non protegge le copie</i></strong>: ogni conversazione può esistere in più repliche — backup
+              su cloud, trasferimenti di dispositivo, esportazioni di chat.</li>
+            <li><strong><i>Non protegge i metadati</i></strong>: chi parla con chi, quando, per quanto tempo, da quale
+              rete
+              e da quale dispositivo sono informazioni raccolte e conservate fuori dalla busta cifrata. I metadati
+              sono raggiungibili tramite richieste legali e sono utilizzabili per la moderazione e l'analisi dei
+              comportamenti, come descritto nella documentazione di Meta.</li>
+          </ul>
+          <p>
+            In altre parole: la E2EE è una proprietà del <strong><i>messaggio</i></strong>, non della
+            <strong><i>conversazione</i></strong>. Ed è la conversazione, nella sua interezza, ciò che un avversario
+            vuole ricostruire.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>I Tre Vettori di Esposizione</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            La privacy effettiva di un utente WhatsApp dipende dall'intersezione di tre fattori,
+            <strong><i>nessuno dei quali è completamente sotto il suo controllo</i></strong>.
+          </p>
+          <ul>
+            <li><strong><i>Backup su cloud</i></strong>: la cronologia delle chat può essere salvata su Google Drive o
+              iCloud.
+              Se il backup non è cifrato end-to-end, l'intera conversazione esiste in forma leggibile sui server del
+              provider cloud.</li>
+            <li><strong><i>Metadati</i></strong>: la piattaforma conosce la rete sociale dell'utente e i suoi
+              <strong><i><a href="../what-is-metadata/index.html">pattern di comunicazione (i
+                    metadati)</a></i></strong>, conservati per finalità di servizio, moderazione e analisi, e
+              soggetti a richieste legali.
+            </li>
+            <li><strong><i>Effetto rete</i></strong>: la sicurezza di una conversazione è limitata da quella del suo
+              interlocutore meno attento. Non si può cifrare una conversazione da soli.</li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>Il punto centrale: i Backup in Chiaro</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Il punto di partenza è un'impostazione predefinita. La cifratura end-to-end dei backup è una funzione
+            <strong><i>opzionale</i></strong>, che l'utente deve attivare manualmente impostando una password o una
+            chiave a 64 cifre. Chi non compie quel gesto lascia l'intera cronologia conversazionale in forma
+            leggibile su Google Drive o iCloud, dove è protetta soltanto dalla sicurezza dell'account presso il
+            provider.<br>
+            Cosa significa "in chiaro" in questo contesto? Non significa che Meta possa aprire quei backup a piacere:
+            Meta dichiara di non avere accesso a questi dati. Significa che le chiavi di quei dati sono in mano al
+            provider cloud, e che chiunque riesca a <strong><i>obbligare</i></strong> o
+            <strong><i>compromettere</i></strong>
+            quel provider ottiene l'accesso.<br>
+            Le strade praticabili sono tre:
+          </p>
+          <ul>
+            <li>un ordine legale servito al provider cloud;</li>
+            <li>la compromissione dell'account cloud dell'utente (phishing, riuso di credenziali, attacco all'account);
+            </li>
+            <li>il sequestro fisico del dispositivo (questa eventualità merita una discussione a sé stante).</li>
+          </ul>
+          <p>
+            Sul piano empirico non esiste oggi una statistica pubblica affidabile sulla quota di utenti che attivano
+            i backup cifrati. Le cifre circolanti provengono in parte da fornitori concorrenti con un interesse
+            nella narrazione, e vanno trattate con cautela. È però documentato, qualitativamente, da più fonti —
+            tra cui l'Electronic Frontier Foundation — che l'aspettativa diffusa degli utenti è che "crittografia"
+            significhi "tutto è cifrato": un'aspettativa che, per i backup, non corrisponde alla configurazione
+            predefinita.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Cosa È Protetto e Cosa È Esposto, Livello per Livello</code></h2>
+        <div class="table-responsive text-block mb-4">
+          <table class="table table-striped mt-2">
+            <thead>
+              <tr>
+                <th>Livello</th>
+                <th>Protetto?</th>
+                <th>Cosa è effettivamente esposto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Contenuto dei messaggi (in transito)</td>
+                <td>Sì, E2EE</td>
+                <td>Nulla in transito. Agli estremi: screenshot, note, memo vocali, notifiche visibili in锁定 schermo</td>
+              </tr>
+              <tr>
+                <td>Backup su cloud</td>
+                <td>No, se la cifratura dei backup non è attiva</td>
+                <td>Cronologia completa delle conversazioni, recuperabile dal provider cloud</td>
+              </tr>
+              <tr>
+                <td>Metadati dei contatti</td>
+                <td>No</td>
+                <td>Con chi parli, con quale frequenza, in quali orari, per quanto tempo</td>
+              </tr>
+              <tr>
+                <td>Appartenenza ai gruppi</td>
+                <td>No</td>
+                <td>Cerchie sociali, struttura organizzativa, appartenenze associative</td>
+              </tr>
+              <tr>
+                <td>Indirizzo IP e rete</td>
+                <td>No</td>
+                <td>Informazioni di connessione, fino di rete approssimativo, gestore della connessione</td>
+              </tr>
+              <tr>
+                <td>Informazioni sul dispositivo</td>
+                <td>No</td>
+                <td>Modello, versione del sistema operativo, identificatori tecnici</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title"><code>Ridondanza: Perché il Testo in Chiaro Rende Inferibile Ciò Che È
+            Cifrato</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Qui sta il nodo concettuale dell'intera questione, ed è il punto che sfugge a chi pensa alla crittografia
+            come a una proprietà individuale.<br>
+            Le conversazioni non vivono in isolamento: in un ecosistema come quello di WhatsApp, integrato con sistemi
+            esterni di backup e con la conservazione di metadati, la stessa informazione transita lungo più canali. In
+            un gruppo di dieci persone, basta che la cronologia di <strong><i>una sola</i></strong> sia recuperabile
+            (perché il suo backup non è cifrato, o perché il suo dispositivo è stato acquisito, o perché il provider
+            cloud è stato obbligato a consegnarlo) perché il contesto condiviso di tutte e dieci risulti esposto.
+            Non serve decifrare il canale cifrato: serve leggere quello accanto.<br>
+            Il meccanismo si basa su una proprietà dei sistemi informativi che vale la pena enunciare esplicitamente:
+            la <strong><i>ridondanza</i></strong>. Da qui derivano tre conseguenze operative:
+          </p>
+          <ul>
+            <li><strong><i>La cifratura è collettiva, non individuale</i></strong>: attivare i backup cifrati sul
+              proprio
+              telefono non protegge le conversazioni che si hanno con chi non lo fa.</li>
+            <li><strong><i>Il contesto sopravvive al contenuto</i></strong>: anche quando il testo esatto resta
+              inaccessibile, la struttura della conversazione — con chi, quando, quanto a lungo, dopo quale evento —
+              è quasi sempre disponibile.</li>
+            <li><strong><i>L'inferenza colpisce i bersagli interessanti</i></strong>: le conversazioni che vale la pena
+              proteggere sono spesso quelle con interlocutori che non si proteggono, oppure quelle con orari e
+              frequenze
+              anomale — cioè esattamente quelle che si distinguono nei metadati.</li>
+          </ul>
+          <p>
+            Va sottolineato un limite importante di questo ragionamento: non esiste una stima affidabile di quante
+            conversazioni abbiano "almeno un partecipante con cronologia recuperabile". Dipende dal contesto sociale,
+            geografico e tecnologico di ciascun utente. L'argomento strutturale — la ridondanza rende fragile la
+            sicurezza collettiva — non dipende da questa percentuale.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Dove l'Inferenza Si Ferma: i Limiti, Detto Senza Esagerare</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Sarebbe disonesto presentare l'inferenza come una lettura del testo. L'inferenza è probabilistica e
+            degrada rapidamente fuori dalle condizioni favorevoli. Elencare i limiti non indebolisce la tesi: la rende
+            credibile.
+          </p>
+          <ul>
+            <li><strong><i>Serve un'ipotesi preliminare</i></strong>: "il bersaglio ha scritto a un contatto etichettato
+              come medico alle 3 di notte" indica che qualcosa è accaduto. Non indica la diagnosi, il dosaggio o la
+              prognosi. Senza un'ipotesi da verificare, il metadato è muto.</li>
+            <li><strong><i>Servono volume e regolarità</i></strong>: un contatto sentito due volte l'anno non produce
+              alcun
+              pattern. I pattern richiedono pattern.</li>
+            <li><strong><i>Non tocca i contenuti non testuali</i></strong>: foto, note vocali, documenti e file non
+              hanno
+              un "contenuto" inferibile dalla sola tempistica.</li>
+            <li><strong><i>Fallisce sull'ambiguità</i></strong>: la maggior parte dei messaggi è banale e non correlata
+              a
+              eventi osservabili. "Ok", "arrivo", "l'hai spedito?" non hanno appigli esterni.</li>
+            <li><strong><i>È soggetta a falsi positivi</i></strong>: la correlazione temporale produce risposte
+              sbagliate
+              con sicurezza. Due eventi simultanei non sono causa ed effetto.</li>
+          </ul>
+          <p>
+            Il tetto realistico, quindi, non è "il contenuto della chat": è <strong><i>argomenti e dinamiche relazionali
+                in casi favorevoli, per contatti ad alta intensità, con dati di corroborazione</i></strong>. Ma
+            attenzione
+            a un dettaglio decisivo: per un giornalista, un attivista o un informatore, sapere con chi e quando è già
+            sufficiente. Il contenuto diventa superfluo quando l'identità dell'interlocutore è essa stessa
+            l'informazione
+            sensibile.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Il Ruolo dei Metadati: Chi Sa Cosa</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            I metadati sono informazioni <strong><i>sul</i></strong> messaggio, non <strong><i>nel</i></strong>
+            messaggio.
+            Sono spesso più rivelatori del contenuto, perché sono strutturati, aggregabili e correlabili con il resto
+            del
+            mondo.
+          </p>
+          <ul>
+            <li><strong><i>Cosa rivelano in modo affidabile</i></strong>: partner comunicativi e dinamiche di relazione;
+              pattern temporali (orari di lavoro, riunioni ricorrenti, turni); urgenza delle interazioni (picchi di
+              frequenza); indizi sul tema (comunicazioni notturne, contatti con categorie professionali identificabili);
+              informazioni di rete e di dispositivo utilizzato.</li>
+            <li><strong><i>Cosa non rivelano in modo affidabile</i></strong>: il testo effettivo dei messaggi; i
+              contenuti
+              non testuali; il significato dei messaggi ambigui o routinari.</li>
+          </ul>
+          <p>
+            La ricerca sulla correlazione dei metadati nei servizi di messaggistica cifrata indica che i metadati
+            consentono di ricostruire i collegamenti del grafo sociale <strong><i>senza decifrare alcun
+                pacchetto</i></strong>, e di collegare quel grafo a identità reali. La formulazione più efficace resta
+            quella usata nella valutazione d'impatto sui diritti umani commissionata da Meta (rapporto BSR, 2022):
+            l'analisi dei metadati e dei segnali comportamentali <strong><i>"non può sempre fornire lo stesso livello di
+                certezza dell'accesso al contenuto effettivo del messaggio"</i></strong>. È la dichiarazione di un
+            divario — quello tra "sapere che" e "sapere cosa" — che chi sostiene che WhatsApp sia privacy tout court
+            trascurata.<br>
+            A questo si aggiunge un'ammissione che si trova direttamente nella documentazione ufficiale di WhatsApp: le
+            conversazioni gestite tramite agenti di terze parti attraverso il servizio di Meta
+            <strong><i>non sono considerate end-to-end encrypted</i></strong>. Esiste quindi, per definizione del
+            fornitore
+            stesso, una categoria di conversazioni che non gode della protezione pubblicizzata.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Allegazioni e Contenzioso: Cosa Dice e Cosa Non Dimostra</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Nel settembre 2025 un ex dipendente ha presentato una querela contro Meta sostenendo — sulla base di
+            dichiarazioni formulate secondo ricostruzioni giornalistiche — che i messaggi di WhatsApp non sarebbero
+            effettivamente inaccessibili all'azienda come da essa pubblicizzato. Nei mesi successivi, più testate
+            internazionali hanno riportato che autorità statunitensi stavano esaminando queste affermazioni. Meta
+            nega integralmente le accuse.<br>
+            Va detto con precisione: <strong><i>le allegazioni non sono prove</i></strong>. Alla luce delle
+            informazioni pubbliche disponibili, non esiste alcuna dimostrazione di una backdoor nei messaggi in
+            transito, e il protocollo crittografico non risulta violato. L'eventuale approfondimento dei fatti spetta
+            agli organi preposti, e l'esito non è noto al momento della scrittura.<br>
+            Ma la conclusione corretta è duplice e va tenuta insieme: nemmeno la crittografia è una prova di privacy.
+            La querela contesta le dichiarazioni di marketing, non la matematica, e il merito di quelle dichiarazioni
+            resta discutibile a prescindere dall'esito del giudizio.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Perché WhatsApp Non è Progettata per la Riservatezza Assoluta</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Mettendo insieme i pezzi, le ragioni per cui WhatsApp non soddisfa i requisiti di uno strumento di
+            comunicazione riservata sono strutturali, non accidentali. Non dipendono da un bug, da una svista o da
+            un incidente: dipendono dal modello di prodotto.
+          </p>
+          <ol>
+            <li><strong><i>La E2EE copre solo il transito</i></strong>. Una volta consegnato, il messaggio vive in un
+              ambiente che la crittografia non controlla: il dispositivo del destinatario, i suoi backup, le sue
+              abitudini.
+            </li>
+            <li><strong><i>I backup in chiaro sono la norma di default</i></strong>. La cifratura dei backup è
+              opzionale e richiede un'azione consapevole dell'utente. Senza di essa, la cronologia è leggibile presso
+              il provider cloud, protetta solo dalla sicurezza dell'account.</li>
+            <li><strong><i>La sicurezza è collettiva</i></strong>. Non puoi proteggere unilateralmente una
+              conversazione.
+              Sei esposto nella misura in cui lo è il tuo interlocutore meno attento — e nella pratica, per chi ha
+              bisogno
+              di riservatezza, l'interlocutore meno attento è spesso quello che conta di più.</li>
+            <li><strong><i>I metadati raccontano una parte importante della storia</i></strong>. Chi, quando, quanto a
+              lungo, da dove, con quale dispositivo: il contesto di una conversazione è ricostruibile anche quando il
+              testo non lo è, e per alcuni modelli di minaccia il contesto equivale al contenuto.</li>
+            <li><strong><i>Il client è closed source</i></strong>. Il protocollo è stato analizzato da ricercatori
+              indipendenti, ma senza il codice sorgente del client non esiste verifica indipendente e continuativa di
+              ciò che l'applicazione fa realmente sul dispositivo. Una garanzia non verificabile nel suo complesso è
+              un'affermazione di fiducia, non una garanzia tecnica.</li>
+            <li><strong><i>Esistono percorsi di costrizione legale</i></strong>. I dati che risiedono presso il provider
+              cloud e i metadati conservati dalla piattaforma sono raggiungibili tramite ordini legali. La crittografia
+              protegge il contenuto in transito, non l'organizzazione dal processo.</li>
+            <li><strong><i>Una parte delle conversazioni non è E2EE per definizione del fornitore</i></strong>. Le chat
+              gestite tramite agenti di terze parti non sono considerate end-to-end encrypted dalla documentazione
+              ufficiale.</li>
+            <li><strong><i>L'identità è ancorata al numero di telefono</i></strong>. Il numero è un identificatore
+              persistente, riutilizzabile, collegabile a banche dati pubbliche e commerciali e difficilmente
+              occultabile:
+              è
+              il ponte naturale tra il grafo sociale ricostruito dai metadati e la persona reale.</li>
+          </ol>
+        </div>
+
+        <h2 class="section-title"><code>Tabella Riassuntiva: per Chi È un Problema</code></h2>
+        <div class="table-responsive text-block mb-4">
+          <table class="table table-striped mt-2">
+            <thead>
+              <tr>
+                <th>Tipo di utente</th>
+                <th>WhatsApp è adeguata?</th>
+                <th>Motivazione</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Utente comune (vuole evitare intercettazioni casuali)</td>
+                <td>Per lo più sì</td>
+                <td>La E2EE copre il transito; i backup e i metadati restano il punto debole principale</td>
+              </tr>
+              <tr>
+                <td>Giornalista (protezione delle fonti)</td>
+                <td>No</td>
+                <td>I metadati da soli possono identificare la fonte, anche senza il testo</td>
+              </tr>
+              <tr>
+                <td>Attivista (campagne organizzate)</td>
+                <td>No</td>
+                <td>I pattern di comunicazione rivelano la rete e la sua struttura</td>
+              </tr>
+              <tr>
+                <td>Informatore / whistleblower</td>
+                <td>No</td>
+                <td>La compromissione di un solo contatto espone la fonte</td>
+              </tr>
+              <tr>
+                <td>Azienda (segreti industriali)</td>
+                <td>Dipende</td>
+                <td>I backup in chiaro dei dipendenti e dei partner sono la configurazione predefinita</td>
+              </tr>
+              <tr>
+                <td>Utente attento alla privacy</td>
+                <td>Parzialmente</td>
+                <td>Protegge dal contenuto in transito, non da un attacco mirato né dalla raccolta di metadati</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title"><code>Conclusioni: il Messaggio è Protetto, la Conversazione No</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            La crittografia end-to-end di WhatsApp è tecnicamente corretta e praticamente insufficiente per chi ha
+            requisiti di riservatezza. Il divario tra le due cose non nasce da un errore di implementazione, ma da
+            scelte di prodotto: backup cloud cifrabili solo su iniziativa dell'utente; conservazione estesa di
+            metadati; assenza di verificabilità completa del client.<br>
+            Il risultato è che una parte significativa delle conversazioni è leggibile o interpretabile da un
+            avversario dotato di mezzi legali, e che la porzione realmente cifrata end-to-end non è affatto immune:
+            è collocata in una rete in cui il contesto circostante può essere leggibile, e il contesto, per alcune
+            categorie di bersagli, basta.
+          </p>
+          <p>
+            La formulazione più onesta, e anche la più utile, è questa: <strong><i>per un avversario con risorse
+                adeguate
+                e
+                accesso a strumenti legali, una parte rilevante del contenuto delle conversazioni WhatsApp è
+                direttamente
+                ottenibile o sostanzialmente contestualizzabile, mentre un nucleo resta realmente
+                inaccessibile</i></strong>. Non è "il 100% del contenuto", e chi lo afferma semplifica troppo: l'accesso
+            diretto è condizionato, l'inferenza è forte su <em>chi</em> e <em>quando</em> e debole su <em>cosa</em>, la
+            decifratura resta non dimostrata. Ma la distinzione tra "leggibile" e "contestualizzabile" conta poco per
+            chi
+            ha bisogno di riservatezza: in entrambi i casi la conversazione non è privata.
+          </p>
+          <p>
+            La conclusione operativa è che WhatsApp è un'applicazione di messaggistica <strong><i>diffusa</i></strong>,
+            con una protezione crittografica reale limitata al tragitto del messaggio. Chi ha bisogno di riservatezza
+            come requisito — e non come preferenza — deve cercare strumenti progettati attorno alla
+            <strong><i>minimizzazione dei dati</i></strong>
+            anziché attorno alla sola forza crittografica: nessuna quantità di cifratura compensa la raccolta
+            sistematica
+            di metadati, l'esistenza di copie in chiaro e l'impossibilità di verificare integralmente il codice che si
+            esegue.
+          </p>
+          <p>
+            <em>Nota metodologica: questo articolo si affida soltanto a fatti documentati da fonti pubbliche — la
+              documentazione ufficiale di WhatsApp e Meta, il rapporto BSR del 2022, le analisi accademiche del
+              protocollo e le raccomandazioni dell'Electronic Frontier Foundation. Non vengono citate statistiche non
+              verificabili sulla quota di utenti con backup cifrati, e le allegazioni del contenzioso in corso sono
+              riportate come tali, non come fatti accertati. Le considerazioni strutturali — esposizione dei metadati,
+              vulnerabilità dei backup non cifrati, effetto rete, assenza di verificabilità completa del client — sono
+              indipendenti da qualsiasi stima numerica.</em>
+          </p>
+
+          <div class="d-flex justify-content-center mt-4">
+            <a href="../index.html" class="btn btn-ghost">Pagina Precedente</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="cont">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </div>
+      <div class="quick-contact justify-content-center">
+        <a class="contact-icon" href="https://github.com/Gabriele-1" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.67C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a class="contact-icon"
+          href="https://signal.me/#eu/umScF4R81DI46P7nRkqULTys4mCJ_ocwgmfcbQ2iwj3V-EkYwYFPoIeGlSM0sj4B" target="_blank"
+          rel="noopener" aria-label="Signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 5.94 2 10.8c0 2.63 1.32 4.99 3.4 6.62-.14.9-.52 2.32-1.4 3.58 0 0 2.16-.36 4.06-1.62.19-.13.44-.16.66-.09 1.02.31 2.12.48 3.28.48 5.52 0 10-3.96 10-8.97S17.52 2 12 2zm-4.5 10.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+          </svg>
+        </a>
+        <a class="contact-icon" href="mailto:gabriel.sincere388@passmail.net" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.76-8-4.76V6.5l8 4.75 8-4.75v1.74z" />
+          </svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
+        <div class="footer-links">
+          <a href="../../index.html">Chi sono</a> · <a href="../../index.html#sitiweb">Realizzazione siti web</a> ·
+          <a href="../../index.html#fullstack">Coding skills</a> · <a href="../../index.html#cyber">Cybersecurity</a> ·
+          <a href="../index.html">Latest news</a> ·
+          <a href="../../privacy/index.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 200) {
+          scrollBtn.style.display = "block";
+        } else {
+          scrollBtn.style.display = "none";
+        }
+      });
+
+      scrollBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>
