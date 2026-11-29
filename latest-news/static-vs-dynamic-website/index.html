@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="it" data-bs-theme="dark">
+<html lang="en" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-    content="Navigando sul web avrai certamente notato che alcuni siti internet sono delle vetrine, mentre altri ti consentono di interagire direttamente con l'interfaccia: parliamo di siti statici o siti dinamici." />
+    content="Browsing the web you've surely noticed that some websites are storefronts, while others let you interact directly with the interface: we're talking about static or dynamic sites." />
   <meta name="keywords"
-    content="siti statici, siti dinamici, sviluppo siti web, design web professionale, realizzazione siti aziendali, siti web responsive, creazione blog aziendale, portali web aziendali, hosting web sicuro, SEO, consulenza digitale, soluzioni IT" />
+    content="static websites, dynamic websites, website development, professional web design, business website creation, responsive websites, corporate blog creation, corporate web portals, secure web hosting, SEO, digital consulting, IT solutions" />
   <meta name="theme-color" content="#2fa08c" />
-  <meta property="og:title" content="Siti Statici vs Siti Dinamici" />
+  <meta property="og:title" content="Static Sites vs Dynamic Sites" />
   <meta property="og:description"
-    content="Perché alcune pagine sembrano 'vive' e altre no: vantaggi, svantaggi e quando scegliere uno piuttosto che l'altro." />
-  <meta property="og:image"
-    content="https://www.gabricodes.com/latest-news/static-vs-dynamic-website/assets/images/linkimg.png" />
+    content="Why some pages seem 'alive' and others don't: advantages, disadvantages and when to choose one over the other." />
+
   <meta property="og:type" content="article" />
   <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
 
-  <title>Siti Statici vs Siti Dinamici — gabrielB</title>
+  <title>Static Sites vs Dynamic Sites — gabrielB</title>
 
   <script src="../../assets/js/color-modes.js"></script>
   <link href="../../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -34,21 +33,29 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg site-nav fixed-top">
     <div class="container">
-      <a href="../../index.html" class="navbar-brand d-flex align-items-center text-decoration-none">
+      <a href="../../" class="navbar-brand d-flex align-items-center text-decoration-none">
         <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-        aria-controls="mainNav" aria-expanded="false" aria-label="Attiva la navigazione">
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="../../index.html">Chi sono</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#sitiweb">Siti web</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#fullstack">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#cyber">Cybersecurity</a></li>
-          <li class="nav-item"><a class="nav-link" href="../index.html">Articoli</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../">About me</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#sitiweb">Websites</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <!-- Language switch, same classes as the EN homepage -->
+            <div class="lang-switch" aria-label="Change language">
+              <a class="lang-pill active" href="#">EN</a>
+              <a class="lang-pill " href="../../it/" aria-current="page">IT</a>
+              <a class="lang-pill" href="../../esp/">ES</a>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -58,149 +65,150 @@
   <header class="hero">
     <div class="hero-inner">
       <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./static-vs-dynamic-website</code>
-      <h1>Siti Statici vs Siti Dinamici</h1>
+      <h1>Static Sites vs Dynamic Sites</h1>
       <p class="hero-sub">
-        Perché alcune pagine sembrano "vive" e altre no
+        Why some pages seem "alive" and others don't
       </p>
 
-      <p class="trust-line">Siti web · Front-end · Back-end</p>
+      <p class="trust-line">Websites · Front-end · Back-end</p>
     </div>
   </header>
 
   <main>
-    <!-- Articolo -->
+    <!-- Article -->
     <section id="article" class="section">
       <div class="container">
 
-        <h2 class="section-title"><code>Siti Statici vs Dinamici: Perché Alcune Pagine Sembrano 'Vive' e Altre No
+        <h2 class="section-title"><code>Static vs Dynamic Sites: Why Some Pages Seem 'Alive' and Others Don't
           </code></h2>
         <div class="text-block mb-4">
           <p>
-            Navigando sul web avrai certamente notato che alcuni siti internet sono delle vetrine, mentre altri ti
-            consentono di interagire direttamente con l'interfaccia: parliamo di siti statici o siti dinamici.<br>
-            Per chi sta scegliendo come costruire la propria presenza online, comprendere questa distinzione è
-            cruciale.<br>
-            Ecco un'analisi onesta dei vantaggi, degli svantaggi e del vero valore di ciascun approccio, quando e'
-            meglio
-            scegliere uno piuttosto che l'altro.
+            Browsing the web you've surely noticed that some websites are storefronts, while others let
+            you interact directly with the interface: we're talking about static or dynamic sites.<br>
+            For anyone choosing how to build their online presence, understanding this distinction is
+            crucial.<br>
+            Here's an honest analysis of the advantages, the disadvantages and the true value of each approach, and of
+            when it's better
+            to choose one over the other.
           </p>
         </div>
 
-        <h2 class="section-title"><code>Il Lato Positivo: Perché Scegliere un Sito Statico (e Quando Ha Senso)</code>
+        <h2 class="section-title"><code>The Upside: Why Choose a Static Site (and When It Makes Sense)</code>
         </h2>
         <div class="text-block mb-4">
           <p>
-            Iniziamo con i punti di forza dei siti statici. Non sono obsoleti; sono una scelta eccellente per scenari
-            specifici.
+            Let's start with the strengths of static sites. They're not obsolete; they're an excellent choice for
+            specific
+            scenarios.
           </p>
           <ul>
-            <li><strong><i>Velocità superiore</i></strong>: Le pagine statiche vengono servite direttamente dal server
-              senza elaborazione. Questo significa tempi di caricamento quasi istantanei, un fattore critico per
-              l'esperienza utente e il SEO.</li>
-            <li><strong><i>SEO e posizionamento sui motori di ricerca</i></strong>: Un sito statico ottimizzato in modo
-              appropriato puo' posizionarsi in modo eccellente sui motori di ricerca.</li>
-            <li><strong><i>Sicurezza intrinseca</i></strong>: Nessun database, nessun codice server da eseguire. Meno
-              superficie di attacco per hacker e vulnerabilità.</li>
-            <li><strong><i>Stabilita'</i></strong>: Una volta pubblicato, il sito rimane stabile. Non ci sono
-              aggiornamenti di plugin o database da gestire regolarmente.</li>
+            <li><strong><i>Superior speed</i></strong>: Static pages are served directly from the server
+              without any processing. This means near-instant load times, a critical factor for
+              user experience and SEO.</li>
+            <li><strong><i>SEO and search engine ranking</i></strong>: A static site properly
+              optimized can rank excellently on search engines.</li>
+            <li><strong><i>Inherent security</i></strong>: No database, no server-side code to execute. Less
+              attack surface for hackers and vulnerabilities.</li>
+            <li><strong><i>Stability</i></strong>: Once published, the site stays stable. There are no
+              plugin or database updates to manage regularly.</li>
           </ul>
           <p>
-            Se hai bisogno di un sito vetrina, un portfolio, una landing page statici sono spesso la scelta migliore.
+            If you need a showcase site, a portfolio, or a landing page, static sites are often the best choice.
           </p>
         </div>
 
-        <h2 class="section-title"><code>Gli aspetti negativi dei siti statici</code></h2>
+        <h2 class="section-title"><code>The downsides of static sites</code></h2>
         <div class="text-block mb-4">
           <p>
-            Detto ciò, ci sono limiti importanti da considerare:
+            That said, there are important limits to consider:
           </p>
           <ul>
-            <li><strong><i>Contenuto modificabile solo dal programmatore</i></strong>: Ogni pagina è un file separato.
-              Per modificare i contenuti devono essere create pagine separate.</li>
-            <li><strong><i>Aggiornamenti manuali</i></strong>: Cambiare immagini, aggiungere informazioni, pagine o
-              modificare un testo richiede di editare il codice sorgente e ripubblicare il sito. Non c'è un pannello di
-              controllo intuitivo.</li>
+            <li><strong><i>Content editable only by the developer</i></strong>: Every page is a separate file.
+              To change the content, separate pages must be created.</li>
+            <li><strong><i>Manual updates</i></strong>: Changing images, adding information or pages, or
+              modifying a text requires editing the source code and republishing the site. There's no intuitive
+              control panel.</li>
           </ul>
         </div>
 
-        <h2 class="section-title"><code>Il lato 'vivo': i siti dinamici</code></h2>
+        <h2 class="section-title"><code>The 'living' side: dynamic sites</code></h2>
         <div class="text-block mb-4">
           <p>
-            I siti dinamici permettono l'interazione dell'utente con la piattaforma: si pensi ad e-commerce, forum,
-            sistemi di prenotazione: tutte queste applicazioni web richiedono tutti un backend dinamico per funzionare
-            correttamente.
+            Dynamic sites allow users to interact with the platform: think of e-commerce, forums,
+            booking systems: all these web applications require a dynamic backend to work
+            properly.
           </p>
           <ul>
-            <li><strong><i>Esperienza personalizzata</i></strong>: Puoi mostrare contenuti diversi in base all'utente,
-              alle sue ricerche / interazioni con la piattaforma o alle sue preferenze. Questo crea un'esperienza più
-              coinvolgente.</li>
-            <li><strong><i>Gestione dei contenuti semplificata</i></strong>: Lo sviluppatore creera' un interfaccia per
-              modificare le pagine del sito, aggiornarlo senza toccare il codice, tramite un'interfaccia amichevole.
+            <li><strong><i>Personalized experience</i></strong>: You can show different content based on the user,
+              their searches / interactions with the platform, or their preferences. This creates a more
+              engaging experience.</li>
+            <li><strong><i>Simplified content management</i></strong>: The developer will build an interface to
+              edit the site's pages and update it without touching the code, through a friendly interface.
             </li>
-            <li><strong><i>Scalabilità dei dati</i></strong>: Gestire migliaia di prodotti, articoli o utenti è molto
-              più
-              efficiente con un database dinamico che con migliaia di file statici.</li>
-            <li><strong><i>Il compromesso</i></strong>: La flessibilità ha un costo. I siti dinamici richiedono più
-              risorse, manutenzione regolare e competenze tecniche per la sicurezza, specialmente per quanto riguarda il
-              back-end e quando vengono raccolti i dati degli utenti.</li>
+            <li><strong><i>Data scalability</i></strong>: Managing thousands of products, articles or users is far
+              more
+              efficient with a dynamic database than with thousands of static files.</li>
+            <li><strong><i>The trade-off</i></strong>: Flexibility comes at a cost. Dynamic sites require more
+              resources, regular maintenance and technical security skills, especially regarding the
+              back-end and whenever user data is collected.</li>
           </ul>
         </div>
 
-        <h2 class="section-title"><code>Pro e contro in breve</code></h2>
+        <h2 class="section-title"><code>Pros and cons at a glance</code></h2>
         <div class="table-responsive text-block mb-4">
           <table class="table table-striped mt-2">
             <thead>
               <tr>
-                <th>Caratteristica</th>
-                <th>Sito Statico</th>
-                <th>Sito Dinamico</th>
+                <th>Feature</th>
+                <th>Static Site</th>
+                <th>Dynamic Site</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Velocità di Caricamento</td>
-                <td>Eccellente</td>
-                <td>Variabile<br>(Dipende dal server e dal carico)</td>
+                <td>Load Speed</td>
+                <td>Excellent</td>
+                <td>Variable<br>(Depends on the server and load)</td>
               </tr>
               <tr>
-                <td>Sicurezza</td>
-                <td>Molto Alta</td>
-                <td>Variabile<br>(Richiede manutenzione costante)</td>
+                <td>Security</td>
+                <td>Very High</td>
+                <td>Variable<br>(Requires constant maintenance)</td>
               </tr>
               <tr>
-                <td>Facilità di Aggiornamento</td>
-                <td>Complesso (Richiede editing codice)</td>
-                <td>Alta (Interfacce semplici)</td>
+                <td>Ease of Updating</td>
+                <td>Complex (Requires code editing)</td>
+                <td>High (Simple interfaces)</td>
               </tr>
               <tr>
-                <td>Costo di Sviluppo</td>
-                <td>Generalmente più basso</td>
-                <td>Generalmente più alto</td>
+                <td>Development Cost</td>
+                <td>Generally lower</td>
+                <td>Generally higher</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 class="section-title"><code>Conclusioni: Quando scegliere statico e quando optare per dinamico</code></h2>
+        <h2 class="section-title"><code>Conclusions: When to go static and when to go dynamic</code></h2>
         <div class="text-block mb-4">
           <p>
-            Non esiste una risposta universale; dipende dagli obiettivi del tuo progetto.
+            There's no universal answer; it depends on the goals of your project.
           </p>
           <ul>
-            <li><strong><i>Scegli un sito statico</i></strong>: Se hai un sito vetrina, un portfolio personale, una
-              landing page promozionale, o un blog con contenuti che raramente cambiano. Perfetto per velocità e
-              sicurezza.</li>
-            <li><strong><i>Scegli un sito dinamico se</i></strong>: Hai un e-commerce, un sito con area riservata
-              utenti, un blog che pubblichi regolarmente, un'applicazione web, o qualsiasi progetto che richieda
-              interazione complessa e contenuti personalizzati.</li>
+            <li><strong><i>Choose a static site</i></strong>: If you have a showcase site, a personal portfolio, a
+              promotional landing page, or a blog with content that rarely changes. Perfect for speed and
+              security.</li>
+            <li><strong><i>Choose a dynamic site if</i></strong>: You have an e-commerce, a site with a members-only
+              area, a blog you publish to regularly, a web application, or any project that requires
+              complex interaction and personalized content.</li>
           </ul>
           <p>
-            Con questa analisi spero di aver chiarito quando un approccio tecnico è più adatto alle tue esigenze,
-            aiutandoti a fare una scelta informata per il tuo progetto digitale.
+            With this analysis I hope I've clarified which technical approach best suits your needs,
+            helping you make an informed choice for your digital project.
           </p>
 
           <div class="d-flex justify-content-center mt-4">
-            <a href="../index.html" class="btn btn-ghost">Pagina Precedente</a>
+            <a href="../" class="btn btn-ghost">Previous Page</a>
           </div>
         </div>
 
@@ -239,10 +247,10 @@
       <div class="footer-bottom">
         <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
         <div class="footer-links">
-          <a href="../../index.html">Chi sono</a> · <a href="../../index.html#sitiweb">Realizzazione siti web</a> ·
-          <a href="../../index.html#fullstack">Coding skills</a> · <a href="../../index.html#cyber">Cybersecurity</a> ·
-          <a href="../index.html">Latest news</a> ·
-          <a href="../../privacy/index.html">Privacy policy</a>
+          <a href="../../">About me</a> · <a href="../../#sitiweb">Website development</a> ·
+          <a href="../../#fullstack">Coding skills</a> · <a href="../../#cyber">Cybersecurity</a> ·
+          <a href="../">Latest news</a> ·
+          <a href="../../privacy/">Privacy policy</a>
         </div>
       </div>
     </div>

@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="it" data-bs-theme="dark">
+<html lang="en" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-    content="Nella comunicazione digitale moderna, la privacy è diventata una preoccupazione fondamentale. La crittografia end-to-end (E2EE) rappresenta lo standard aureo per proteggere i tuoi dati." />
+    content="In modern digital communication, privacy has become a fundamental concern. End-to-end encryption (E2EE) represents the gold standard for protecting your data." />
   <meta name="keywords"
-    content="sicurezza informatica, protezione dati, privacy digitale, crittografia, crittografia end-to-end, E2EE, zero knowledge, chiavi crittografiche, sviluppo siti web, design web professionale, marketing online, SEO" />
+    content="cybersecurity, data protection, digital privacy, encryption, end-to-end encryption, E2EE, zero knowledge, cryptographic keys, website development, professional web design, online marketing, SEO" />
   <meta name="theme-color" content="#2fa08c" />
-  <meta property="og:title" content="La crittografia end-to-end" />
+  <meta property="og:title" content="End-to-end encryption" />
   <meta property="og:description"
-    content="Cos'è la crittografia end-to-end: definizione, funzionamento, limiti e importanza per la privacy digitale." />
-  <meta property="og:image"
-    content="https://www.gabricodes.com/latest-news/end-to-end-encryption/assets/images/linkimg.png" />
+    content="What end-to-end encryption is: definition, how it works, limitations and its importance for digital privacy." />
+
   <meta property="og:type" content="article" />
   <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
 
-  <title>La crittografia end-to-end — gabrielB</title>
+  <title>End-to-end encryption — gabrielB</title>
 
   <script src="../../assets/js/color-modes.js"></script>
   <link href="../../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -34,21 +33,29 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg site-nav fixed-top">
     <div class="container">
-      <a href="../../index.html" class="navbar-brand d-flex align-items-center text-decoration-none">
+      <a href="../../" class="navbar-brand d-flex align-items-center text-decoration-none">
         <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-        aria-controls="mainNav" aria-expanded="false" aria-label="Attiva la navigazione">
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="../../index.html">Chi sono</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#sitiweb">Siti web</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#fullstack">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="../../index.html#cyber">Cybersecurity</a></li>
-          <li class="nav-item"><a class="nav-link" href="../index.html">Articoli</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../">About me</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#sitiweb">Websites</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <!-- Language switch, same classes as the EN homepage -->
+            <div class="lang-switch" aria-label="Change language">
+              <a class="lang-pill active" href="#">EN</a>
+              <a class="lang-pill " href="../../it/" aria-current="page">IT</a>
+              <a class="lang-pill" href="../../esp/">ES</a>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -58,118 +65,105 @@
   <header class="hero">
     <div class="hero-inner">
       <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./end-to-end-encryption</code>
-      <h1>La crittografia end-to-end</h1>
+      <h1>End-to-end encryption</h1>
       <p class="hero-sub">
-        Cos'è la crittografia end-to-end: definizione, funzionamento, limiti e importanza
+        What end-to-end encryption is: definition, how it works, limitations and importance
       </p>
 
-      <p class="trust-line">Privacy · Crittografia · Zero knowledge</p>
+      <p class="trust-line">Privacy · Encryption · Zero knowledge</p>
     </div>
   </header>
 
   <main>
-    <!-- Articolo -->
+    <!-- Article -->
     <section id="article" class="section">
       <div class="container">
 
-        <h2 class="section-title"><code>Cos'è la Crittografia End-to-End: La Protezione che Solo Tu Possiedi</code></h2>
+        <h2 class="section-title"><code>What Is End-to-End Encryption: Protection Only You Own</code></h2>
         <div class="text-block mb-4">
           <p>
-            Nella comunicazione digitale moderna, la privacy è diventata una preoccupazione fondamentale. La
-            crittografia
-            end-to-end (E2EE) rappresenta "il gold standard" per la protezione dei dati.<br>
-            Ma cosa significa esattamente? E cos'e' un <strong><i>algoritmo crittografico</i></strong>?<br>
-            Un algoritmo di crittografia e' una procedura matematica utilizzata per trasformare informazioni leggibili
-            (testo in chiaro) in una forma illeggibile (testo cifrato), e viceversa. Questa procedura protegge la
-            riservatezza dei dati durante la trasmissione o l'archiviazione e si divide in tre fasi:
+            In modern digital communication, privacy has become a fundamental concern. End-to-end
+            encryption
+            (E2EE) represents "the gold standard" for data protection.<br>
+            But what does that actually mean? And what is a <strong><i>cryptographic algorithm</i></strong>?<br>
+            An encryption algorithm is a mathematical procedure used to transform readable information
+            (plaintext) into an unreadable form (ciphertext), and back again. This procedure protects the
+            confidentiality of data during transmission or storage, and it comes in three stages:
           </p>
           <ul>
-            <li><strong><i>Testo in chiaro</i></strong>: i dati originali leggibili</li>
-            <li><strong><i>Chiave</i></strong>: un valore segreto che controlla la "trasformazione" dei dati da
-              <em>dati leggibili</em> a <em>dati non leggibili</em>
+            <li><strong><i>Plaintext</i></strong>: the original, readable data</li>
+            <li><strong><i>Key</i></strong>: a secret value that controls the "transformation" of the data from
+              <em>readable data</em> to <em>unreadable data</em>
             </li>
-            <li><strong><i>Testo cifrato</i></strong>: i dati trasformati e <em>illeggibili senza la chiave
-                corretta</em>
+            <li><strong><i>Ciphertext</i></strong>: the transformed data, <em>unreadable without the correct
+                key</em>
             </li>
           </ul>
         </div>
 
-        <h2 class="section-title"><code>Cos'è la Crittografia End-to-End: Definizione e Funzionamento</code></h2>
+        <h2 class="section-title"><code>What Is End-to-End Encryption: Definition and How It Works</code></h2>
         <div class="text-block mb-4">
           <p>
-            La crittografia end-to-end è un sistema di comunicazione dove solo le persone che comunicano possono leggere
-            i messaggi.
+            End-to-end encryption is a communication system where only the people communicating can read the messages.
           </p>
           <ul>
-            <li><strong><i>Nessun intermediario può decifrare</i></strong>: Nemmeno il provider del servizio può
-              accedere
-              ai contenuti. Questo concetto e' conosciuto come zero knowledge: il provider non ha accesso ai contenuti.
-            </li>
-            <li><strong><i>Crittografia sul dispositivo mittente</i></strong>: I dati vengono cifrati (ovvero codificati
-              con un algoritmo crittografico) prima di lasciare il tuo dispositivo. Una volta lasciato il dispositivo
-              appaiono solo come un grosso insieme di caratteri senza senso indecifrabili.</li>
-            <li><strong><i>Decrittografia solo sul destinatario</i></strong>: Solo il destinatario possiede la chiave
-              per
-              decifrare. Questo insieme di "dati indecifrabili" giunge al dispositivo del destinatario e siccome
-              anch'egli
-              possiede le chiavi puo' visualizzarne il contenuto.</li>
-            <li><strong><i>Chiavi private mai condivise</i></strong>: Le chiavi di decrittografia rimangono sempre sul
-              dispositivo dell'utente (mittente e destinatario)</li>
+            <li><strong><i>No intermediary can decrypt</i></strong>: Not even the service provider can access
+              the content. This concept is known as zero knowledge: the provider has no access to the contents.</li>
+            <li><strong><i>Encryption on the sender's device</i></strong>: Data is encrypted (that is, encoded
+              with a cryptographic algorithm) before leaving your device. Once it leaves the device, it appears only
+              as a large mass of meaningless, indecipherable characters.</li>
+            <li><strong><i>Decryption only on the recipient</i></strong>: Only the recipient holds the key
+              to decrypt. That bundle of "indecipherable data" arrives at the recipient's device and, since they too
+              hold the keys, they can view its content.</li>
+            <li><strong><i>Private keys are never shared</i></strong>: Decryption keys always stay on the
+              user's device (both sender and recipient)</li>
           </ul>
           <p>
-            In pratica: se un hacker intercetta i dati durante il transito, vedrà solo caratteri illeggibili. I dati
-            crittografati possono insomma essere considerati come una "cassaforte" di cui solo mittente e destinatario
-            hanno le chiavi.
+            In practice: if a hacker intercepts the data in transit, they'll see nothing but illegible characters.
+            Encrypted data can essentially be thought of as a "safe" whose keys only the sender and recipient hold.
           </p>
         </div>
 
-        <h2 class="section-title"><code>Limiti e Considerazioni Importanti</code></h2>
+        <h2 class="section-title"><code>Limitations and Important Considerations</code></h2>
         <div class="text-block mb-4">
           <p>
-            Anche la crittografia più avanzata ha limiti da conoscere:
+            Even the most advanced encryption has limitations worth knowing:
           </p>
           <ul>
-            <li><strong><i>Non protegge dagli endpoint compromessi</i></strong>: Se il tuo dispositivo (end point
+            <li><strong><i>It doesn't protect against compromised endpoints</i></strong>: If your device (end point
               device)
-              è infettato da malware, la crittografia non può impedire la lettura dei dati prima della cifratura.</li>
-            <li><strong><i>Gestione delle chiavi</i></strong>: Se perdi le chiavi private, perdi l'accesso ai dati.
-              Nessun
-              recupero possibile.</li>
-            <li><strong><i>Metadati non protetti</i></strong>: E2EE protegge il contenuto, ma non nasconde chi comunica
-              con chi e quando: se il provider raccoglie i metadati degli utenti potra' comunque raccogliere molte
-              informazioni arrivando addirittura ad annullare la privacy garantita dalla crittografia.</li>
-            <li><strong><i>Corretti comportamenti in termini di sicurezza</i></strong>: il comportamento corretto e la
-              consapevolezza dell'utente finale sono determinanti: l'anello piu' debole e' l'errore umano nel 90% e
-              oltre
-              dei casi.</li>
+              is infected with malware, encryption cannot stop the data being read before it's encrypted.</li>
+            <li><strong><i>Key management</i></strong>: If you lose your private keys, you lose access to your data.
+              There is no recovery.</li>
+            <li><strong><i>Metadata isn't protected</i></strong>: E2EE protects the content, but it doesn't hide who is
+              communicating with whom and when: if the provider collects user metadata, it can still gather a great
+              deal of information — enough, in extreme cases, to wipe out the privacy guaranteed by the encryption.</li>
+            <li><strong><i>Proper security behaviors</i></strong>: correct habits and awareness on the part of the end
+              user are decisive: the weakest link is human error in 90%-plus
+              of cases.</li>
           </ul>
         </div>
 
-        <h2 class="section-title"><code>L'importanza della Crittografia</code></h2>
+        <h2 class="section-title"><code>The Importance of Encryption</code></h2>
         <div class="text-block mb-4">
           <p>
-            La crittografia end-to-end è oggi lo strumento più potente che abbiamo per difendere la nostra privacy e
-            sicurezza digitale. In un mondo dove le informazioni sono diventate la valuta più preziosa, questa
-            tecnologia
-            è l'unica vera garanzia che i tuoi dati rimangano esclusivamente tuoi. Immagina di poter parlare con
-            qualcuno
-            sapendo che, oltre a voi due, nessun altro può ascoltare: né il fornitore del servizio, né agenti avversi,
-            perché le chiavi per decifrare il messaggio restano bloccate solo sui vostri dispositivi.
+            End-to-end encryption is today the most powerful tool we have to defend our privacy and digital security.
+            In a world where information has become the most valuable currency, this technology is the only real
+            guarantee that your data remains exclusively yours. Imagine being able to talk to someone knowing that,
+            apart from the two of you, no one else can listen: not the service provider, nor hostile actors — because
+            the keys to decipher the message stay locked on your devices alone.
           </p>
           <p>
-            Quando invii un dato, questo viene trasformato in un codice illeggibile che, se intercettato durante il
-            viaggio, appare come un caos di caratteri inutilizzabili. Questo ti protegge concretamente dai furti di dati
-            dai server centralizzati spostando il controllo dalle mani delle grandi aziende direttamente nelle tue.
-            Senza
-            questa protezione, la tua privacy dipende dalla buona volontà e dalla sicurezza dei server di terze parti,
-            ma
-            con la crittografia end-to-end la sicurezza diventa una certezza matematica, rendendola lo scudo
-            fondamentale
-            per la tua libertà digitale.
+            When you send a piece of data, it is transformed into an unreadable code which, if intercepted in transit,
+            looks like a chaotic jumble of unusable characters. This gives you real protection against data theft from
+            centralized servers, shifting control out of the hands of big corporations and directly into yours. Without
+            this protection, your privacy depends on the goodwill and the security of third-party servers; but with
+            end-to-end encryption, security becomes a mathematical certainty — the fundamental shield for your digital
+            freedom.
           </p>
 
           <div class="d-flex justify-content-center mt-4">
-            <a href="../index.html" class="btn btn-ghost">Pagina Precedente</a>
+            <a href="../" class="btn btn-ghost">Previous Page</a>
           </div>
         </div>
 
@@ -208,10 +202,10 @@
       <div class="footer-bottom">
         <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
         <div class="footer-links">
-          <a href="../../index.html">Chi sono</a> · <a href="../../index.html#sitiweb">Realizzazione siti web</a> ·
-          <a href="../../index.html#fullstack">Coding skills</a> · <a href="../../index.html#cyber">Cybersecurity</a> ·
-          <a href="../index.html">Latest news</a> ·
-          <a href="../../privacy/index.html">Privacy policy</a>
+          <a href="../../">About me</a> · <a href="../../#sitiweb">Website development</a> ·
+          <a href="../../#fullstack">Coding skills</a> · <a href="../../#cyber">Cybersecurity</a> ·
+          <a href="../">Latest news</a> ·
+          <a href="../../privacy/">Privacy policy</a>
         </div>
       </div>
     </div>

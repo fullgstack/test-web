@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="En la comunicación digital moderna, la privacidad se ha convertido en una preocupación fundamental. El cifrado de extremo a extremo (E2EE) representa el estándar de oro para proteger tus datos." />
+  <meta name="keywords"
+    content="seguridad informática, protección de datos, privacidad digital, cifrado, cifrado de extremo a extremo, E2EE, zero knowledge, claves criptográficas, desarrollo de sitios web, diseño web profesional, marketing online, SEO" />
+  <meta name="theme-color" content="#2fa08c" />
+  <meta property="og:title" content="El cifrado de extremo a extremo" />
+  <meta property="og:description"
+    content="Qué es el cifrado de extremo a extremo: definición, funcionamiento, límites e importancia para la privacidad digital." />
+
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
+
+  <title>El cifrado de extremo a extremo — gabrielB</title>
+
+  <script src="../../assets/js/color-modes.js"></script>
+  <link href="../../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../../assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a href="../../" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Activar la navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../../">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#sitiweb">Sitios web</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#cyber">Ciberseguridad</a></li>
+          <li class="nav-item"><a class="nav-link" href="../">Artículos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contactos</a></li>
+          <li class="nav-item ms-lg-3">
+            <!-- Language switch, same classes as the EN homepage -->
+            <div class="lang-switch" aria-label="Change language">
+              <a class="lang-pill " href="../../../">EN</a>
+              <a class="lang-pill " href="../../../it/" aria-current="page">IT</a>
+              <a class="lang-pill active" href="#">ES</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./end-to-end-encryption</code>
+      <h1>El cifrado de extremo a extremo</h1>
+      <p class="hero-sub">
+        Qué es el cifrado de extremo a extremo: definición, funcionamiento, límites e importancia
+      </p>
+
+      <p class="trust-line">Privacidad · Cifrado · Zero knowledge</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Artículo -->
+    <section id="article" class="section">
+      <div class="container">
+
+        <h2 class="section-title"><code>Qué es el Cifrado de Extremo a Extremo: La Protección que Solo Tú Posees</code>
+        </h2>
+        <div class="text-block mb-4">
+          <p>
+            En la comunicación digital moderna, la privacidad se ha convertido en una preocupación fundamental. El
+            cifrado
+            de extremo a extremo (E2EE) representa "el estándar de oro" para la protección de los datos.<br>
+            Pero, ¿qué significa exactamente? ¿Y qué es un <strong><i>algoritmo criptográfico</i></strong>?<br>
+            Un algoritmo de cifrado es un procedimiento matemático utilizado para transformar información legible (texto
+            en claro) en una forma ilegible (texto cifrado), y viceversa. Este procedimiento protege la confidencialidad
+            de los datos durante la transmisión o el almacenamiento y se divide en tres fases:
+          </p>
+          <ul>
+            <li><strong><i>Texto en claro</i></strong>: los datos originales legibles</li>
+            <li><strong><i>Clave</i></strong>: un valor secreto que controla la "transformación" de los datos de
+              <em>datos legibles</em> a <em>datos ilegibles</em>
+            </li>
+            <li><strong><i>Texto cifrado</i></strong>: los datos transformados e <em>ilegibles sin la clave
+                correcta</em>
+            </li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>Qué es el Cifrado de Extremo a Extremo: Definición y Funcionamiento</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            El cifrado de extremo a extremo es un sistema de comunicación donde solo las personas que se comunican
+            pueden leer los mensajes.
+          </p>
+          <ul>
+            <li><strong><i>Ningún intermediario puede descifrar</i></strong>: Ni siquiera el proveedor del servicio
+              puede
+              acceder a los contenidos. Este concepto se conoce como zero knowledge: el proveedor no tiene acceso a los
+              contenidos.</li>
+            <li><strong><i>Cifrado en el dispositivo emisor</i></strong>: Los datos se cifran (es decir, se codifican
+              con un algoritmo criptográfico) antes de salir de tu dispositivo. Una vez que abandonan el dispositivo
+              aparecen solo como un gran conjunto de caracteres sin sentido, indescifrables.</li>
+            <li><strong><i>Descifrado solo en el destinatario</i></strong>: Solo el destinatario posee la clave para
+              descifrar. Este conjunto de "datos indescifrables" llega al dispositivo del destinatario y, dado que él
+              también
+              posee las claves, puede visualizar su contenido.</li>
+            <li><strong><i>Claves privadas nunca compartidas</i></strong>: Las claves de descifrado permanecen siempre
+              en el dispositivo del usuario (emisor y destinatario)</li>
+          </ul>
+          <p>
+            En la práctica: si un hacker intercepta los datos durante el tránsito, verá solo caracteres ilegibles. Los
+            datos cifrados pueden considerarse, en definitiva, como una "caja fuerte" de la que solo el emisor y el
+            destinatario tienen las claves.
+          </p>
+        </div>
+
+        <h2 class="section-title"><code>Límites y Consideraciones Importantes</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Incluso el cifrado más avanzado tiene límites que conviene conocer:
+          </p>
+          <ul>
+            <li><strong><i>No protege de endpoints comprometidos</i></strong>: Si tu dispositivo (end point device)
+              está infectado por malware, el cifrado no puede impedir la lectura de los datos antes del cifrado.</li>
+            <li><strong><i>Gestión de claves</i></strong>: Si pierdes las claves privadas, pierdes el acceso a los
+              datos.
+              No hay recuperación posible.</li>
+            <li><strong><i>Metadatos no protegidos</i></strong>: E2EE protege el contenido, pero no oculta quién se
+              comunica con quién y cuándo: si el proveedor recopila los metadatos de los usuarios, podrá seguir
+              recopilando mucha información, llegando incluso a anular la privacidad garantizada por el cifrado.</li>
+            <li><strong><i>Comportamientos correctos en materia de seguridad</i></strong>: el comportamiento correcto y
+              la consciencia del usuario final son determinantes: el eslabón más débil es el error humano en el 90% o
+              más
+              de los casos.</li>
+          </ul>
+        </div>
+
+        <h2 class="section-title"><code>La Importancia del Cifrado</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            El cifrado de extremo a extremo es hoy la herramienta más poderosa que tenemos para defender nuestra
+            privacidad y seguridad digital. En un mundo donde la información se ha convertido en la moneda más
+            valiosa, esta tecnología
+            es la única garantía real de que tus datos sigan siendo exclusivamente tuyos. Imagina poder hablar con
+            alguien
+            sabiendo que, además de vosotros dos, nadie más puede escuchar: ni el proveedor del servicio, ni agentes
+            adversarios, porque las claves para descifrar el mensaje quedan bloqueadas únicamente en vuestros
+            dispositivos.
+          </p>
+          <p>
+            Cuando envías un dato, este se transforma en un código ilegible que, si se intercepta durante el viaje,
+            aparece como un caos de caracteres inutilizables. Esto te protege concretamente contra los robos de datos
+            desde servidores centralizados, trasladando el control de las manos de las grandes empresas directamente a
+            las tuyas.
+            Sin
+            esta protección, tu privacidad depende de la buena voluntad y de la seguridad de los servidores de terceros,
+            pero
+            con el cifrado de extremo a extremo la seguridad se convierte en una certeza matemática, convirtiéndola en
+            el escudo
+            fundamental
+            para tu libertad digital.
+          </p>
+
+          <div class="d-flex justify-content-center mt-4">
+            <a href="../" class="btn btn-ghost">Página Anterior</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="cont">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </div>
+      <div class="quick-contact justify-content-center">
+        <a class="contact-icon" href="https://github.com/Gabriele-1" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.67C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a class="contact-icon"
+          href="https://signal.me/#eu/umScF4R81DI46P7nRkqULTys4mCJ_ocwgmfcbQ2iwj3V-EkYwYFPoIeGlSM0sj4B" target="_blank"
+          rel="noopener" aria-label="Signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 5.94 2 10.8c0 2.63 1.32 4.99 3.4 6.62-.14.9-.52 2.32-1.4 3.58 0 0 2.16-.36 4.06-1.62.19-.13.44-.16.66-.09 1.02.31 2.12.48 3.28.48 5.52 0 10-3.96 10-8.97S17.52 2 12 2zm-4.5 10.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+          </svg>
+        </a>
+        <a class="contact-icon" href="mailto:gabriel.sincere388@passmail.net" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 4.76-8-4.76V6.5l8 4.75 8-4.75v1.74z" />
+          </svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
+        <div class="footer-links">
+          <a href="../../">Sobre mí</a> · <a href="../../#sitiweb">Creación de sitios web</a> ·
+          <a href="../../#fullstack">Coding skills</a> · <a href="../../#cyber">Ciberseguridad</a> ·
+          <a href="../">Latest news</a> ·
+          <a href="../../privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 200) {
+          scrollBtn.style.display = "block";
+        } else {
+          scrollBtn.style.display = "none";
+        }
+      });
+
+      scrollBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>
