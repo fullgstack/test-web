@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="it" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Guida passo passo: come collegare un dominio Aruba a GitHub Pages, record DNS, dominio personalizzato e HTTPS." />
+  <meta name="theme-color" content="#2fa08c" />
+  <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
+
+  <title>Collegare un dominio Aruba a GitHub Pages — gabrielB</title>
+
+  <script src="assets/js/color-modes.js"></script>
+  <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a href="../../" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Attiva la navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../../">Chi sono</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#sitiweb">Siti web</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#fullstack">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../">Articoli</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+          <li class="nav-item ms-lg-3">
+            <div class="lang-switch" aria-label="Cambia lingua">
+              <a class="lang-pill" href="../../">EN</a>
+              <a class="lang-pill active" href="#" aria-current="page">IT</a>
+              <a class="lang-pill" href="../../esp/">ES</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./guida-aruba-github-pages</code>
+      <h1>Collegare un dominio Aruba a GitHub Pages</h1>
+      <p class="hero-sub">
+        Dai record DNS a HTTPS — la configurazione che funziona davvero, passo passo.
+      </p>
+      <p class="trust-line">DNS · GitHub Pages · HTTPS</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="guida" class="section">
+      <div class="container">
+
+        <!-- Obiettivo -->
+        <h2 class="section-title"><code>L'obiettivo</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Servire il tuo sito GitHub Pages (<code>yourusername.github.io/repo</code>) dal tuo dominio Aruba
+            (<code>tuodominio.com</code>), con HTTPS. Si lavora su due fronti: il <strong>pannello DNS di Aruba</strong>
+            e le <strong>impostazioni del repository GitHub</strong>.
+          </p>
+        </div>
+
+        <!-- Panoramica -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+          <div class="col">
+            <div class="card-custom">
+              <h3>1 — DNS Aruba</h3>
+              <p>4 record A su <code>@</code> + 1 CNAME su <code>www</code>.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-custom">
+              <h3>2 — GitHub Pages</h3>
+              <p>Aggiungi il dominio personalizzato in Settings → Pages.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-custom">
+              <h3>3 — HTTPS</h3>
+              <p>Attendi il check DNS, poi attiva Enforce HTTPS.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passo 1 -->
+        <h2 class="section-title"><code>Passo 1 — Aprire il pannello DNS di Aruba</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Accedi a <code>admin.aruba.it</code> → menu a sinistra <strong>Dominio</strong> → <strong>Gestisci
+              DNS</strong> (sezione "Gestione DNS e Name Server"). Se il pannello segnala che il servizio Redirect è
+            attivo, conferma per procedere: serve la gestione completa della zona DNS.
+          </p>
+        </div>
+
+        <!-- Passo 2 -->
+        <h2 class="section-title"><code>Passo 2 — Puntare il dominio principale (@) su GitHub</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Trova il record A su <code>@</code> che punta a un IP Aruba (tipo <code>89.46.xxx.xxx</code>) e
+            <strong>modificalo</strong> col primo IP di GitHub, poi <strong>aggiungi</strong> altri tre record A su
+            <code>@</code>. Alla fine devi averne esattamente quattro:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Host</th>
+                  <th>Valore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.108.153</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.109.153</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.110.153</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.111.153</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            Il CNAME <strong>non è consentito</strong> su <code>@</code>: il DNS lo vieta sull'apex, e comunque quel
+            nome è già occupato dai quattro record A.
+          </p>
+        </div>
+
+        <!-- Passo 3 -->
+        <h2 class="section-title"><code>Passo 3 — Creare il CNAME www</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Se la creazione fallisce con <em>"Esiste già un record con questo nome"</em>, c'è ancora un <strong>record
+              A con host <code>www</code></strong> (verso un IP Aruba tipo <code>89.46.xxx.xxx</code>) che occupa il
+            nome — potrebbe comparire in una scheda diversa del pannello. <strong>Prima eliminalo</strong>, poi crea:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Host</th>
+                  <th>Valore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CNAME</td>
+                  <td>www</td>
+                  <td>yourusername.github.io</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            Il valore è <strong>solo il nome host</strong>: niente <code>http://</code>, niente barra finale, niente
+            nome del repository, nessun percorso — un CNAME collega un nome a un nome, non a un URL.
+          </p>
+        </div>
+
+        <!-- Cosa non toccare -->
+        <h2 class="section-title"><code>Cosa NON toccare</code></h2>
+        <div class="text-block mb-4">
+          <ul>
+            <li><strong>Record di posta</strong> — MX, <code>mail</code>, <code>imap</code>, <code>pop3</code>,
+              <code>smtp</code>, <code>webmail</code>, <code>autoconfig</code>, TXT SPF e DMARC: la email continua a
+              funzionare solo se restano intatti.
+            </li>
+            <li><strong>CNAME di servizio</strong> (<code>_domainconnect</code>, <code>stat</code>, <code>sms</code>,
+              <code>admin</code>): innocui, non c'entrano col sito.
+            </li>
+            <li><strong>Record A di <code>ftp</code> e <code>localhost</code></strong>: default inerti, non
+              influenzano il traffico web.</li>
+          </ul>
+        </div>
+
+        <!-- Passo 4 -->
+        <h2 class="section-title"><code>Passo 4 — Lato GitHub: il dominio personalizzato</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Nel repository: <strong>Settings → Pages → Custom domain</strong> → inserisci
+            <code>tuodominio.com</code> → <strong>Save</strong>. GitHub esegue un check DNS e aggiunge in automatico
+            un file <code>CNAME</code> nella root del repo — <strong>lascialo lì</strong>: eliminarlo scollega il
+            dominio.
+          </p>
+          <p>
+            Se il check fallisce con <code>NotServedByPagesError</code>, quasi sempre è solo propagazione DNS: i tuoi
+            record hanno TTL di 1 ora, quindi il mondo potrebbe restituire ancora i vecchi valori. Monitora su
+            <code>dnschecker.org</code> (cerca <code>tuodominio.com</code>, tipo A) o con
+            <code>dig tuodominio.com +short</code>, e quando i quattro IP GitHub compaiono ovunque premi di nuovo
+            <strong>Save</strong> per forzare un check immediato.
+          </p>
+        </div>
+
+        <!-- Passo 5 -->
+        <h2 class="section-title"><code>Passo 5 — Attivare HTTPS</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Quando il check DNS diventa verde, scorri alla sezione <strong>HTTPS</strong> della stessa pagina e
+            attiva <strong>Enforce HTTPS</strong>. Se la casella è disabilitata, il certificato TLS è ancora in fase
+            di rilascio (da pochi minuti fino a circa un'ora) — <strong>aspetta</strong> e ricarica la pagina; non
+            rimuovere e reinserire il dominio, perché il processo ripartirebbe da capo.
+          </p>
+          <p>
+            Una volta attivo, <code>http://tuodominio.com</code> viene reindirizzato automaticamente a
+            <code>https://tuodominio.com</code>. Se il lucchetto mostra un avviso, cerca nella pagina eventuali link
+            a risorse in <code>http://</code> e passali a <code>https://</code> o a percorsi relativi.
+          </p>
+        </div>
+
+        <!-- Stato finale -->
+        <h2 class="section-title"><code>Stato finale del DNS</code></h2>
+        <div class="text-block mb-4">
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Host</th>
+                  <th>Valore</th>
+                  <th>Scopo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.108.153 … 111.153</td>
+                  <td>Apex → GitHub Pages</td>
+                </tr>
+                <tr>
+                  <td>CNAME</td>
+                  <td>www</td>
+                  <td>yourusername.github.io</td>
+                  <td>www → GitHub Pages</td>
+                </tr>
+                <tr>
+                  <td>MX / TXT</td>
+                  <td>@</td>
+                  <td>invariati</td>
+                  <td>La posta continua a funzionare</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            Ecco fatto: <code>https://tuodominio.com</code>, <code>https://www.tuodominio.com</code> e l'indirizzo
+            originale <code>yourusername.github.io/repo</code> portano tutti al tuo sito.
+          </p>
+          <div class="d-flex justify-content-center mt-4">
+            <a href="../" class="btn btn-ghost">Pagina Precedente</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="cont">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
+        <div class="footer-links">
+          <a href="../../">Chi sono</a> · <a href="../../#sitiweb">Realizzazione siti web</a> ·
+          <a href="../../#fullstack">Coding skills</a> · <a href="../../#cyber">Cybersecurity</a> ·
+          <a href="../">Latest news</a> · <a href="../../privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
