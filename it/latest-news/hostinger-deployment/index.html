@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="it" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Guida passo passo: come puntare un dominio Hostinger verso un sito GitHub Pages, record DNS, dominio personalizzato e HTTPS." />
+  <meta name="theme-color" content="#2fa08c" />
+  <link rel="icon" type="image/png" href="../../assets/brand/logo.png">
+
+  <title>Puntare un dominio Hostinger su GitHub Pages — gabrielB</title>
+
+  <script src="assets/js/color-modes.js"></script>
+  <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/dist/css/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a href="../../" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Apri/chiudi la navigazione">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../../">Chi sono</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#sitiweb">Siti web</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#fullstack">Competenze</a></li>
+          <li class="nav-item"><a class="nav-link" href="../../#cyber">Cybersecurity</a></li>
+          <li class="nav-item"><a class="nav-link" href="../">Articoli</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cont">Contatti</a></li>
+          <li class="nav-item ms-lg-3">
+            <div class="lang-switch" aria-label="Cambia lingua">
+              <a class="lang-pill" href="../">EN</a>
+              <a class="lang-pill active" href="#" aria-current="page">IT</a>
+              <a class="lang-pill" href="../esp/">ES</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <code class="code-heading code-heading-lg">gabrielB@codes:~$ cat ./hostinger-github-pages-guide</code>
+      <h1>Puntare un dominio Hostinger su GitHub Pages</h1>
+      <p class="hero-sub">
+        Dai record DNS a HTTPS — la guida completa, passo passo.
+      </p>
+      <p class="trust-line">DNS · GitHub Pages · HTTPS</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="guide" class="section">
+      <div class="container">
+
+        <!-- Goal -->
+        <h2 class="section-title"><code>L'obiettivo</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Hai un sito statico pubblicato su GitHub Pages all'indirizzo
+            <code>username.github.io/mystaticwebsite/</code> e un dominio acquistato su Hostinger. Questa guida ti
+            porta a caricare il sito su <code>www.example.com</code> con HTTPS. Tre pezzi devono essere d'accordo tra
+            loro: <strong>GitHub</strong> deve approvare il dominio, il <strong>DNS</strong> (gestito su Hostinger) deve
+            tradurlo verso i server di GitHub, e <strong>HTTPS</strong> deve essere attivo.
+          </p>
+        </div>
+
+        <!-- Steps overview cards -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+          <div class="col">
+            <div class="card-custom">
+              <h3>1 — DNS Hostinger</h3>
+              <p>CNAME su <code>www</code> + 4 record A su <code>@</code>.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-custom">
+              <h3>2 — GitHub Pages</h3>
+              <p>Aggiungi il dominio personalizzato in Settings → Pages.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-custom">
+              <h3>3 — HTTPS</h3>
+              <p>Attendi la verifica DNS, poi attiva Enforce HTTPS.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <h2 class="section-title"><code>Passo 1 — Crea il sito su GitHub Pages</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Carica il tuo sito statico (HTML, CSS, JavaScript — tutto in un unico repository) su GitHub, poi abilita
+            Pages: apri il repository e vai su <strong>Settings → Pages</strong>. Sotto <strong>Build and
+              deployment</strong>, imposta <strong>Source</strong> su <em>Deploy from a branch</em>, scegli il branch
+            (di solito <code>main</code>) e la cartella contenente il sito (di solito <code>/ (root)</code>), poi
+            clicca <strong>Save</strong>. Nel giro di un minuto o due il sito viene pubblicato su
+            <code>username.github.io/mystaticwebsite/</code> — tieni questo URL a portata di mano.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <h2 class="section-title"><code>Passo 2 — Registra il dominio su Hostinger</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Se non hai ancora comprato il dominio: accedi a Hostinger e vai su <strong>Domains → Domain Name
+              Search</strong>, cerca <code>example.com</code> e completa l'acquisto. Per impostazione predefinita, un
+            dominio appena registrato è in modalità "parking" — non serve niente di utile finché nameserver e record
+            DNS non vengono configurati.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <h2 class="section-title"><code>Passo 3 — Attiva i name server di Hostinger</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            In hPanel, vai su <strong>Domains → example.com → DNS/Nameservers</strong> e assicurati che sia selezionato
+            <strong>Use Hostinger nameservers</strong> (Hostinger lo contrassegna come <em>Recommended</em>), poi clicca
+            <strong>Save</strong>. I record DNS aggiunti dopo hanno effetto solo se i name server di Hostinger sono
+            quelli che rispondono alle domande sul tuo dominio. Se il pannello mostra name server di parking (per
+            esempio <code>apollo.dns-parking.com</code> / <code>athena.dns-parking.com</code>) o un provider esterno
+            come Cloudflare, passare ai name server di Hostinger mette tutto sotto lo stesso tetto.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <h2 class="section-title"><code>Passo 4 — Punta il DNS verso GitHub Pages</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Questo è il cuore della configurazione. Vai su <strong>Domains → example.com → DNS/Nameservers → DNS
+              records</strong>.
+          </p>
+
+          <h3 class="mt-4">4a — Record per l'indirizzo www</h3>
+          <p>
+            La raccomandazione ufficiale di GitHub è usare il sottodominio <code>www</code> come indirizzo principale,
+            con un record CNAME che lo punta al tuo sito GitHub Pages:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Nome</th>
+                  <th>Punta a</th>
+                  <th>TTL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CNAME</td>
+                  <td>www</td>
+                  <td>username.github.io</td>
+                  <td>14400</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            Il valore è l'<strong>indirizzo del tuo sito GitHub Pages senza il nome del repository</strong> — solo
+            <code>username.github.io</code>, senza <code>http://</code> né barra finale. Del resto si occupa GitHub.
+            Il TTL di 14400 (4 ore) — per quanto tempo i resolver tengono in cache il record — va bene così.
+          </p>
+
+          <h3 class="mt-4">4b — Record per il dominio nudo (apex)</h3>
+          <p>
+            Alcuni visitatori digiteranno <code>example.com</code> senza <code>www</code>. Per coprirli, il dominio
+            apex richiede <strong>quattro record A</strong> che puntano ai server di GitHub Pages:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Nome</th>
+                  <th>Punta a</th>
+                  <th>TTL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.108.153</td>
+                  <td>14400</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.109.153</td>
+                  <td>14400</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.110.153</td>
+                  <td>14400</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.111.153</td>
+                  <td>14400</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            <code>@</code> è la scorciatoia DNS per il dominio radice stesso — "example.com senza niente davanti".
+            Nel modulo di Hostinger, seleziona il tipo <strong>A</strong>, scrivi <code>@</code> nel campo Name e
+            incolla
+            ogni IP nel campo Value. Usa il collegamento <strong>"+ Add more records"</strong> per aprire tutte e
+            quattro le righe in una volta, poi clicca <strong>Add Record</strong>. Tutte e quattro gli IP servono:
+            GitHub distribuisce il traffico di Pages da tutti.
+          </p>
+
+          <h3 class="mt-4">4c — Ripulisci i record in conflitto</h3>
+          <p>
+            Già che sei nel pannello DNS, dai un'occhiata ai record esistenti:
+          </p>
+          <ul>
+            <li><strong>Elimina ogni record A su <code>@</code></strong> che punta altrove (per esempio un IP di
+              parking di Hostinger o un host vecchio). Due record A con lo stesso nome ma destinazioni diverse vanno
+              in conflitto, e potrebbe vincere quello sbagliato.</li>
+            <li><strong>Lascia intatti i record legati alla posta elettronica.</strong> Hostinger ne crea alcuni in
+              maniera predefinita, e non influiscono sul sito web:
+              <ul>
+                <li><code>TXT @ "v=spf1 -all"</code> — una policy SPF che dichiara che questo dominio non invia email
+                </li>
+                <li><code>TXT _dmarc "v=DMARC1; p=reject"</code> — una policy DMARC che respinge le email contraffatte
+                </li>
+                <li><code>MX @</code> — un record di posta segnaposto</li>
+              </ul>
+            </li>
+          </ul>
+          <p class="mt-2">
+            Queste impostazioni predefinite sono volutamente severe: impediscono ai truffatori di inviare spam che
+            finge di venire dal tuo dominio. A meno che tu non voglia configurare una vera email sul dominio,
+            lasciale così.
+          </p>
+        </div>
+
+        <!-- Step 5 -->
+        <h2 class="section-title"><code>Passo 5 — Comunica il dominio a GitHub</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Ora passa a GitHub e collega il dominio al tuo repository: apri il repository che pubblica il sito, vai su
+            <strong>Settings → Pages</strong>, inserisci <code>www.example.com</code> nel campo <strong>Custom
+              domain</strong> e clicca <strong>Save</strong>.
+          </p>
+          <p>
+            Succedono due cose automaticamente. GitHub committa nel repository un piccolo file chiamato
+            <code>CNAME</code> (contiene solo il nome del dominio) — <strong>non eliminarlo</strong>, è ciò che
+            mantiene il dominio collegato tra un deployment e l'altro. E GitHub avvia una verifica DNS, accertandosi
+            che <code>www.example.com</code> risolva davvero verso i suoi server.
+          </p>
+          <p>
+            Un dettaglio sottile ma importante: se hai <strong>più di un repository</strong> che pubblica siti su
+            Pages, imposta il dominio personalizzato solo sul repository che serve il sito che ti interessa. Un dato
+            dominio può appartenercne a un solo repository.
+          </p>
+        </div>
+
+        <!-- Step 6 -->
+        <h2 class="section-title"><code>Passo 6 — Attendi la propagazione, poi verifica</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Le modifiche DNS non sono istantanee. I resolver di tutto il mondo tengono in cache le vecchie risposte
+            finché il loro TTL non scade, quindi il cambiamento può richiedere da <strong>qualche minuto a un paio
+              di ore</strong> (occasionalmente di più). Puoi seguire i progressi da terminale:
+          </p>
+          <div class="code-block p-3 my-2"><code>dig www.example.com +short</code></div>
+          <p class="mt-2">
+            Quando funziona, questo comando dovrebbe restituire <code>username.github.io</code> (il CNAME risolve
+            verso i server di GitHub). Analogamente:
+          </p>
+          <div class="code-block p-3 my-2"><code>dig example.com +short</code></div>
+          <p class="mt-2">
+            dovrebbe elencare i quattro indirizzi <code>185.199.x.x</code>. Puoi anche semplicemente ricaricare
+            <strong>Settings → Pages</strong> su GitHub — quando la verifica passa, l'avviso <em>"DNS check was
+              unsuccessful"</em> scompare. Se fallisce ancora dopo un'ora o due, ricontrolla i record del Passo 4:
+            quasi sempre il colpevole è un errore di battitura nel valore del CNAME o un record A rimasto indietro.
+          </p>
+        </div>
+
+        <!-- Step 7 -->
+        <h2 class="section-title"><code>Passo 7 — Abilita HTTPS</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Quando la verifica DNS è superata, spunta <strong>Enforce HTTPS</strong> in <strong>Settings →
+              Pages</strong>. Se la casella è disabilitata, attendi qualche minuto — GitHub deve prima emettere un
+            certificato Let's Encrypt gratuito per il tuo dominio — poi ricarica la pagina e riprova. Da quel momento
+            GitHub reindirizza automaticamente le visite in HTTP verso HTTPS, e i visitatori ottengono una
+            connessione sicura senza avvisi di contenuto misto.
+          </p>
+        </div>
+
+        <!-- Step 8 -->
+        <h2 class="section-title"><code>Passo 8 — Testa il sito e controlla i percorsi</code></h2>
+        <div class="text-block mb-4">
+          <p>
+            Apri <code>https://www.example.com</code> nel browser. Se la pagina si carica ma sembra rotta — stili
+            mancanti, immagini mancanti, link morti — sei incappato nella trappola più comune quando si sposta un
+            sito Pages da un sottopercorso a un dominio personalizzato.
+          </p>
+          <p>
+            Il perché: il tuo sito viveva sotto <code>/mystaticwebsite/</code>, quindi qualsiasi percorso assoluto
+            nel codice, tipo:
+          </p>
+          <div class="code-block p-3 my-2">
+            <code>&lt;img src="/mystaticwebsite/images/logo.png"&gt;</code><br><code>&lt;a href="/mystaticwebsite/about.html"&gt;</code>
+          </div>
+          <p class="mt-2">
+            smette di funzionare in silenzio, perché sul nuovo dominio quei file stanno nella radice:
+            <code>/images/logo.png</code>. La soluzione è usare percorsi relativi:
+          </p>
+          <div class="code-block p-3 my-2">
+            <code>&lt;img src="./images/logo.png"&gt;</code><br><code>&lt;a href="about.html"&gt;</code></div>
+          <p class="mt-2">
+            I percorsi relativi funzionano identicamente a entrambi gli indirizzi, e sono quindi la scelta sicura
+            per impostazione predefinita. Se il sito è costruito con Jekyll, controlla anche <code>_config.yml</code>
+            e rimuovi eventuali impostazioni <code>baseurl: /mystaticwebsite</code>.
+          </p>
+        </div>
+
+        <!-- Final state table -->
+        <h2 class="section-title"><code>Stato finale del DNS</code></h2>
+        <div class="text-block mb-4">
+          <div class="table-responsive">
+            <table class="table table-striped mt-2">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Nome</th>
+                  <th>Punta a</th>
+                  <th>Scopo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CNAME</td>
+                  <td>www</td>
+                  <td>username.github.io</td>
+                  <td>www → GitHub Pages (principale)</td>
+                </tr>
+                <tr>
+                  <td>A</td>
+                  <td>@</td>
+                  <td>185.199.108.153 … 111.153</td>
+                  <td>Apex → GitHub Pages</td>
+                </tr>
+                <tr>
+                  <td>MX / TXT</td>
+                  <td>@</td>
+                  <td>invariato</td>
+                  <td>La protezione anti-spoofing resta intatta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3">
+            Ecco fatto: <code>https://www.example.com</code> ora porta al tuo sito. Costo totale oltre la
+            registrazione del dominio: <strong>zero</strong> — GitHub Pages e i suoi certificati TLS sono gratuiti, e
+            ogni <code>git push</code> aggiorna automaticamente il sito online.
+          </p>
+          <div class="d-flex justify-content-center mt-4">
+            <a href="../" class="btn btn-ghost">Torna agli Articoli</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="cont">
+    <div class="container">
+      <div class="footer-logo text-center">
+        <span class="logo-word"><code>&lt; gabrielB /&gt;</code></span>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 gabrielB — Design by @gabrielB</p>
+        <div class="footer-links">
+          <a href="../../">About</a> · <a href="../../#sitiweb">Web design</a> ·
+          <a href="../../#fullstack">Coding skills</a> · <a href="../../#cyber">Cybersecurity</a> ·
+          <a href="../">Latest news</a> · <a href="../../privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
